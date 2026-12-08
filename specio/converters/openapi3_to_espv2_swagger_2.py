@@ -128,6 +128,11 @@ class Converter:
                 param.pop("schema", None)
                 param.pop("allowReserved", None)
 
+                # Swagger 2.0 has no object form fields: a JSON form part arrives as text.
+                if param["in"] == "formData" and param.get("type") == "object":
+                    param["type"] = "string"
+                    param.pop("additionalProperties", None)
+
                 if param.get("example") is not None:
                     param["x-example"] = param["example"]
 
